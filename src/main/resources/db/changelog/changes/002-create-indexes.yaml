@@ -1,0 +1,31 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 002-create-payment-indexes
+      author: Naveen
+
+      changes:
+
+        - createIndex:
+            tableName: payment_transactions
+            indexName: idx_transaction_id
+
+            columns:
+              - column:
+                  name: transaction_id
+
+        - createIndex:
+            tableName: payment_transactions
+            indexName: idx_customer_email
+
+            columns:
+              - column:
+                  name: customer_email
+
+        - createIndex:
+            tableName: payment_transactions
+            indexName: idx_payment_status
+
+            columns:
+              - column:
+                  name: status

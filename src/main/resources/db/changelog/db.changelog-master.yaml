@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-payment-transaction-table.yaml
+
+  - include:
+      file: db/changelog/changes/002-create-indexes.yaml
+
+#  - include:
+#      file: db/changelog/changes/003-insert-sample-data.yaml

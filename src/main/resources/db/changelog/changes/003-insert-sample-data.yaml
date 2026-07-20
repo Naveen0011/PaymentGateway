@@ -1,0 +1,53 @@
+#databaseChangeLog:
+#
+#  - changeSet:
+#      id: 003-insert-payment-data
+#      author: Naveen
+#
+#      changes:
+#
+#        - insert:
+#
+#            tableName: payment_transactions
+#
+#            columns:
+#
+#              - column:
+#                  name: transaction_id
+#                  value: TXN100001
+#
+#              - column:
+#                  name: amount
+#                  valueNumeric: 2500.00
+#
+#              - column:
+#                  name: currency
+#                  value: INR
+#
+#              - column:
+#                  name: payment_method
+#                  value: CARD
+#
+#              - column:
+#                  name: status
+#                  value: SUCCESS
+#
+#              - column:
+#                  name: customer_name
+#                  value: Test User
+#
+#              - column:
+#                  name: customer_email
+#                  value: test@example.com
+#
+#              - column:
+#                  name: created_at
+#                  valueDate: CURRENT_TIMESTAMP
+#
+#              - column:
+#                  name: updated_at
+#                  valueDate: CURRENT_TIMESTAMP
+#
+#              - column:
+#                  name: version
+#                  valueNumeric: 0
