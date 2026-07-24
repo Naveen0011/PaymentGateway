@@ -6,6 +6,7 @@ import com.assignment.paymentgateway.entity.PaymentTransaction;
 import com.assignment.paymentgateway.enums.Currency;
 import com.assignment.paymentgateway.enums.PaymentMethod;
 import com.assignment.paymentgateway.enums.PaymentStatus;
+import com.assignment.paymentgateway.event.PaymentCompletedEvent;
 import com.assignment.paymentgateway.exception.TransactionNotFoundException;
 import com.assignment.paymentgateway.factory.PaymentProcessorFactory;
 import com.assignment.paymentgateway.integration.payment.PaymentProviderResponse;
@@ -22,6 +23,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -38,6 +40,7 @@ public class PaymentServiceImpl implements PaymentService {
     private final TokenizationService tokenizationService;
     private final PaymentMapper paymentMapper;
     private final PaymentMetrics paymentMetrics;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Override
     public PaymentResponse processPayment(PaymentRequest request) {
@@ -104,6 +107,13 @@ public class PaymentServiceImpl implements PaymentService {
                     providerResponse);
 
             PaymentTransaction savedTransaction = repository.save(transaction);
+
+            eventPublisher.publishEvent(
+                    new PaymentCompletedEvent(this, savedTransaction));
+
+            log.info(
+                    "PaymentCompletedEvent published | TransactionId={}",
+                    savedTransaction.getTransactionId());
 
             log.info(
                     "Transaction persisted successfully | TransactionId={} | Status={}",
