@@ -32,7 +32,7 @@ jobs:
         run: mvn clean verify
 
       - name: Build Docker Image
-        run: docker build -t payment-gateway:${{ github.sha }} .
+        run: docker build -t payment-gateway:master .
 
       - name: List Docker Images
         run: docker images
