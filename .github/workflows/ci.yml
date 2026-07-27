@@ -38,7 +38,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build Docker Image
-        run: docker build -t payment-gateway:master .
+        run: docker build -t naveen0011/payment-gateway:master .
 
       - name: Push Docker Image
         run: |
